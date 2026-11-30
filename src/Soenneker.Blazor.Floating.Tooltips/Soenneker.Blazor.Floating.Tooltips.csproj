@@ -47,7 +47,7 @@
     </ItemGroup>
 
     <ItemGroup>
-<PackageReference Include="Soenneker.Blazor.Interops.Floating" Version="11.0.184" />
+<PackageReference Include="Soenneker.Blazor.Interops.Floating" Version="11.0.185" />
         <PackageReference Include="Soenneker.Blazor.Extensions.EventCallback" Version="11.0.477" />
 <PackageReference Include="Soenneker.Utils.Json" Version="11.0.2802" />
         <PackageReference Include="Soenneker.Lepton.Suite" Version="11.0.151" />
@@ -59,6 +59,6 @@
         <PackageReference Include="Soenneker.Blazor.Extensions.IJSObjectReferences" Version="11.0.9" />
     </ItemGroup>
     <ItemGroup>
-        <PackageReference Include="Soenneker.Gen.Web.Minifier" Version="11.0.93" PrivateAssets="all" />
+        <PackageReference Include="Soenneker.Gen.Web.Minifier" Version="11.0.94" PrivateAssets="all" />
     </ItemGroup>
 </Project>
