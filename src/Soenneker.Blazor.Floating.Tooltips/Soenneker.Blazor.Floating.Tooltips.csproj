@@ -49,7 +49,7 @@
     <ItemGroup>
 <PackageReference Include="Soenneker.Blazor.Interops.Floating" Version="11.0.240" />
         <PackageReference Include="Soenneker.Blazor.Extensions.EventCallback" Version="11.0.481" />
-<PackageReference Include="Soenneker.Utils.Json" Version="11.0.2853" />
+<PackageReference Include="Soenneker.Utils.Json" Version="11.0.2854" />
         <PackageReference Include="Soenneker.Lepton.Suite" Version="11.0.180" />
     </ItemGroup>
     <ItemGroup>
