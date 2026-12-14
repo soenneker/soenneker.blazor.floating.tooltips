@@ -141,7 +141,7 @@
     {
         if (firstRender)
         {
-            await TooltipInterop.Initialize(MergedOptions.UseCdn, CancellationToken.None);
+            await TooltipInterop.Initialize(UseCdn ?? Options.UseCdn, CancellationToken.None);
             _dotNetRef = DotNetObjectReference.Create(this);
             _initialized = true;
             _createPending = true;

@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using Soenneker.Blazor.Floating.Tooltips.Options;
 using System.Text.Json.Serialization.Metadata;
 using System.Text.Json.Serialization;
@@ -26,11 +27,14 @@ internal partial class LibraryJsonContext : JsonSerializerContext
     internal static JsonTypeInfo<T> Get<T>() =>
         (JsonTypeInfo<T>)(Default.GetTypeInfo(typeof(T)) ?? throw new NotSupportedException($"No generated JSON metadata for {typeof(T)}."));
 
-    internal static JsonSerializerOptions WithContext(JsonSerializerContext? additionalContext)
+    private static readonly ConditionalWeakTable<JsonSerializerContext, JsonSerializerOptions> _optionsByContext = new();
+
+    internal static JsonSerializerOptions WithContext(JsonSerializerContext? additionalContext) =>
+        additionalContext is null ? Default.Options : _optionsByContext.GetValue(additionalContext, CreateOptions);
+
+    private static JsonSerializerOptions CreateOptions(JsonSerializerContext additionalContext)
     {
-        JsonSerializerOptions defaults = Get<object>().Options;
-        if (additionalContext is null)
-            return defaults;
+        JsonSerializerOptions defaults = Default.Options;
         var options = new JsonSerializerOptions(defaults)
         {
             TypeInfoResolver = JsonTypeInfoResolver.Combine(defaults.TypeInfoResolver!, additionalContext)
