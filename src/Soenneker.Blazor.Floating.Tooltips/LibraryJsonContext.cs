@@ -46,8 +46,22 @@ internal partial class LibraryJsonContext : JsonSerializerContext
 
 internal sealed class FloatingTooltipPlacementMetadataConverter : JsonConverter<Soenneker.Blazor.Floating.Tooltips.Enums.FloatingTooltipPlacement>
 {
-    public override Soenneker.Blazor.Floating.Tooltips.Enums.FloatingTooltipPlacement Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
-        reader.TokenType == JsonTokenType.String && Soenneker.Blazor.Floating.Tooltips.Enums.FloatingTooltipPlacement.TryFromValue(reader.GetString(), out var value) ? value : throw new JsonException("Unknown FloatingTooltipPlacement value.");
+    private static readonly Soenneker.Blazor.Floating.Tooltips.Enums.FloatingTooltipPlacementJsonConverter _converter = new();
+
+    public override Soenneker.Blazor.Floating.Tooltips.Enums.FloatingTooltipPlacement Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+    {
+        try
+        {
+            if (reader.TokenType == JsonTokenType.String)
+                return _converter.Read(ref reader, typeToConvert, options)!;
+        }
+        catch (JsonException)
+        {
+            throw new JsonException("Unknown FloatingTooltipPlacement value.");
+        }
+
+        throw new JsonException("Unknown FloatingTooltipPlacement value.");
+    }
 
     public override void Write(Utf8JsonWriter writer, Soenneker.Blazor.Floating.Tooltips.Enums.FloatingTooltipPlacement value, JsonSerializerOptions options) =>
         writer.WriteStringValue(value.Value);
@@ -55,8 +69,22 @@ internal sealed class FloatingTooltipPlacementMetadataConverter : JsonConverter<
 
 internal sealed class FloatingTooltipThemeMetadataConverter : JsonConverter<Soenneker.Blazor.Floating.Tooltips.Enums.FloatingTooltipTheme>
 {
-    public override Soenneker.Blazor.Floating.Tooltips.Enums.FloatingTooltipTheme Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
-        reader.TokenType == JsonTokenType.String && Soenneker.Blazor.Floating.Tooltips.Enums.FloatingTooltipTheme.TryFromValue(reader.GetString(), out var value) ? value : throw new JsonException("Unknown FloatingTooltipTheme value.");
+    private static readonly Soenneker.Blazor.Floating.Tooltips.Enums.FloatingTooltipThemeJsonConverter _converter = new();
+
+    public override Soenneker.Blazor.Floating.Tooltips.Enums.FloatingTooltipTheme Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+    {
+        try
+        {
+            if (reader.TokenType == JsonTokenType.String)
+                return _converter.Read(ref reader, typeToConvert, options)!;
+        }
+        catch (JsonException)
+        {
+            throw new JsonException("Unknown FloatingTooltipTheme value.");
+        }
+
+        throw new JsonException("Unknown FloatingTooltipTheme value.");
+    }
 
     public override void Write(Utf8JsonWriter writer, Soenneker.Blazor.Floating.Tooltips.Enums.FloatingTooltipTheme value, JsonSerializerOptions options) =>
         writer.WriteStringValue(value.Value);
