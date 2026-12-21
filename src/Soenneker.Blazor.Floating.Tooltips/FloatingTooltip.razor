@@ -14,14 +14,21 @@
 @implements IFloatingTooltip
 
 <CascadingValue Value="this" >
-    <div id="@($"anchor-{Id}")" class="floating-tooltip-anchor" @attributes="AnchorAttributes" >
+    <div id="@ElementIds.Anchor" class="floating-tooltip-anchor" @attributes="AnchorAttributes" >
         @ChildContent
     </div>
 
     @if (_initialized)
     {
         <div role="tooltip" @attributes="TooltipAttributes">
-            @ResolvedContent
+            @if (_tooltipContent is not null)
+            {
+                @_tooltipContent
+            }
+            else if (Text.HasContent())
+            {
+                <div class="tooltip-text">@Text</div>
+            }
         </div>
     }
 </CascadingValue>
@@ -102,28 +109,32 @@
     private bool _createPending;
     private DotNetObjectReference<FloatingTooltip>? _dotNetRef;
 
+    private string? _lastId;
+    private (string Anchor, string Tooltip) _elementIds;
+
+    private (string Anchor, string Tooltip) ElementIds
+    {
+        get
+        {
+            if (_elementIds.Anchor is null || _lastId != Id)
+            {
+                _lastId = Id;
+                _elementIds = ($"anchor-{Id}", $"tooltip-{Id}");
+            }
+
+            return _elementIds;
+        }
+    }
+
     private Dictionary<string, object> TooltipAttributes
     {
         get
         {
             Dictionary<string, object> attributes = BuildAttributes();
-            attributes["id"] = $"tooltip-{Id}";
+            attributes["id"] = ElementIds.Tooltip;
             return attributes;
         }
     }
-
-    private RenderFragment? ResolvedContent =>
-        _tooltipContent != null
-            ? _tooltipContent
-            : (Text.HasContent()
-                ? (__builder =>
-                {
-                    __builder.OpenElement(0, "div");
-                    __builder.AddAttribute(1, "class", "tooltip-text");
-                    __builder.AddContent(2, Text);
-                    __builder.CloseElement();
-                })
-                : null);
 
     [JSInvokable]
     public async Task InvokeOnShow()
